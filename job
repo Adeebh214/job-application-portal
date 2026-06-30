@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Job Portal</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#eef4ff;
+color:#333;
+}
+
+/*================ NAVBAR ================*/
+
+header{
+width:100%;
+position:fixed;
+top:0;
+left:0;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(15px);
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#2563eb;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#2563eb;
+}
+
+.btn{
+padding:10px 25px;
+background:#2563eb;
+color:#fff;
+text-decoration:none;
+border-radius:30px;
+transition:.4s;
+}
+
+.btn:hover{
+background:#1d4ed8;
+}
+
+/*================ HERO ================*/
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:120px 8%;
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+color:white;
+flex-wrap:wrap;
+}
+
+.hero-text{
+flex:1;
+min-width:320px;
+}
+
+.hero-text h1{
+font-size:55px;
+margin-bottom:20px;
+line-height:1.2;
+}
+
+.hero-text p{
+font-size:18px;
+margin-bottom:30px;
+max-width:550px;
+}
+
+.search-box{
+display:flex;
+background:white;
+border-radius:50px;
+overflow:hidden;
+max-width:600px;
+margin-top:20px;
+}
+
+.search-box input{
+flex:1;
+border:none;
+outline:none;
+padding:18px;
+font-size:16px;
+}
+
+.search-box button{
+border:none;
+background:#2563eb;
+color:white;
+padding:18px 30px;
+cursor:pointer;
+}
+
+.hero-img{
+flex:1;
+text-align:center;
+min-width:300px;
+}
+
+.hero-img img{
+width:90%;
+max-width:500px;
+}
+
+/*================ SECTION TITLE ================*/
+
+.section-title{
+text-align:center;
+font-size:38px;
+margin-bottom:50px;
+color:#1f2937;
+}
+
+/*================ FEATURED COMPANIES ================*/
+
+.companies{
+padding:80px 8%;
+background:white;
+}
+
+.company-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:30px;
+}
+
+.company-card{
+background:white;
+padding:30px;
+text-align:center;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.company-card:hover{
+transform:translateY(-10px);
+}
+
+.company-card i{
+font-size:55px;
+color:#2563eb;
+margin-bottom:15px;
+}
+
+.company-card h3{
+font-size:20px;
+}
+
+/*================ CATEGORIES ================*/
+
+.categories{
+padding:80px 8%;
+background:#f7f9fc;
+}
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.category-card{
+padding:35px;
+background:rgba(255,255,255,.7);
+backdrop-filter:blur(15px);
+border-radius:20px;
+text-align:center;
+transition:.4s;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.category-card:hover{
+background:#2563eb;
+color:white;
+transform:translateY(-10px);
+}
+
+.category-card i{
+font-size:45px;
+margin-bottom:20px;
+color:#2563eb;
+}
+
+.category-card:hover i{
+color:white;
+}
+
+.category-card h3{
+margin-bottom:10px;
+}
+
+/*================ RESPONSIVE ================*/
+
+@media(max-width:900px){
+
+.hero{
+text-align:center;
+}
+
+.hero{
+flex-direction:column;
+}
+
+.hero-text h1{
+font-size:42px;
+}
+
+nav ul{
+display:none;
+}
+
+.search-box{
+flex-direction:column;
+border-radius:15px;
+}
+
+.search-box button{
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<i class="fa-solid fa-briefcase"></i>
+JobPortal
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+<li><a href="#">Jobs</a></li>
+<li><a href="#">Apply</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<a href="#" class="btn">Login</a>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>Find Your Dream Job Today</h1>
+
+<p>
+Explore thousands of verified job opportunities from top companies and build a successful career with our professional recruitment platform.
+</p>
+
+<div class="search-box">
+
+<input type="text" placeholder="Search Job Title, Company...">
+
+<button>
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-img">
+    <img src="C:\Users\adeeb\Downloads\job-seeker-searching-employment-opportunities-260nw-2745964753.webp" alt="Hero Image">
+</div>
+
+</section>
+
+<!-- FEATURED COMPANIES -->
+
+<section class="companies">
+
+<h2 class="section-title">Featured Companies</h2>
+
+<div class="company-grid">
+
+<div class="company-card">
+
+<i class="fa-brands fa-google"></i>
+
+<h3>Google</h3>
+
+</div>
+
+<div class="company-card">
+
+<i class="fa-brands fa-microsoft"></i>
+
+<h3>Microsoft</h3>
+
+</div>
+
+<div class="company-card">
+
+<i class="fa-brands fa-amazon"></i>
+
+<h3>Amazon</h3>
+
+</div>
+
+<div class="company-card">
+
+<i class="fa-brands fa-apple"></i>
+
+<h3>Apple</h3>
+
+</div>
+
+<div class="company-card">
+
+<i class="fa-brands fa-meta"></i>
+
+<h3>Meta</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+
+<h2 class="section-title">
+
+Popular Job Categories
+
+</h2>
+
+<div class="category-grid">
+
+<div class="category-card">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>Software Developer</h3>
+
+<p>320+ Jobs Available</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-laptop-code"></i>
+
+<h3>Web Developer</h3>
+
+<p>250+ Jobs Available</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h3>Data Analyst</h3>
+
+<p>180+ Jobs Available</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-palette"></i>
+
+<h3>UI/UX Designer</h3>
+
+<p>150+ Jobs Available</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h3>Cyber Security</h3>
+
+<p>120+ Jobs Available</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-cloud"></i>
+
+<h3>Cloud Engineer</h3>
+
+<p>140+ Jobs Available</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-robot"></i>
+
+<h3>AI / ML Engineer</h3>
+
+<p>110+ Jobs Available</p>
+
+</div>
+
+<div class="category-card">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+<h3>Digital Marketing</h3>
+
+<p>95+ Jobs Available</p>
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+
+</html>
